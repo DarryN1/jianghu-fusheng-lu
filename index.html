@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#263932">
+  <title>江湖浮生录 · 山河有信</title>
+  <meta name="description" content="从一张旧船票、一页药簿、一盏驿灯，写下你的武侠人生。六方山河，二十四个原创势力。">
+  <meta property="og:title" content="江湖浮生录 · 山河有信">
+  <meta property="og:description" content="赴一场同命之约，看相同的出身如何走出不同的一生。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/river-scroll.webp">
+  <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=3.1.0">
+  <link rel="stylesheet" href="edition.css?v=3.1.0">
+</head>
+<body>
+  <a class="skip" href="#app">跳至游戏</a>
+  <header class="topbar">
+    <button class="brand" data-act="home" aria-label="江湖浮生录首页"><span class="seal" aria-hidden="true">浮<br>生</span><b>江湖浮生录</b></button>
+    <nav aria-label="游戏导航">
+      <button class="nav-link" id="navWorld">江湖志</button>
+      <button class="nav-link" id="navArchives">往世录<span id="archiveCount"></span></button>
+      <button class="nav-link" id="navHelp">指南</button>
+      <button class="icon-btn" id="sound" title="环境音" aria-label="环境音" aria-pressed="false">♫</button>
+    </nav>
+  </header>
+  <main id="app" tabindex="-1">
+    <section class="life-clock" id="lifeClock" aria-label="人生进度与推进" hidden>
+      <div class="clock-row">
+        <div class="clock-readout">
+          <div class="clock-heading">
+            <label for="lifeProgress">人生进度</label>
+            <strong id="clockAge">0 岁</strong><span id="clockPhase">幼年</span>
+            <label class="watch-mode" title="旁观模式会在自动推进时替你选择">
+              <input id="autoChoice" type="checkbox" aria-label="旁观模式，自动推进时替我选择">旁观模式
+            </label>
+          </div>
+          <div class="clock-track">
+            <progress id="lifeProgress" value="0" max="105" title="年岁刻度，游戏上限为 105 岁"></progress>
+            <span>上限 105 岁</span>
+          </div>
+        </div>
+        <div class="clock-actions" role="group" aria-label="时间控制">
+          <button type="button" class="btn clock-step" id="clockYear" data-act="next">过一年</button>
+          <button type="button" class="btn" id="clockAuto" data-act="auto" aria-pressed="false">自动推进</button>
+          <button type="button" class="btn clock-speed" id="clockSpeed" data-act="speed" title="依次切换 1×、2×、4×、8×">倍速 <b>1×</b></button>
+          <button type="button" class="btn btn-primary clock-main" id="clockNext" data-act="until">下一事件</button>
+        </div>
+      </div>
+      <div class="mobile-pages" role="group" aria-label="游戏视图">
+        <button type="button" data-act="pane:journey" aria-pressed="true">命途</button>
+        <button type="button" data-act="pane:person" aria-pressed="false">人物</button>
+        <button type="button" data-act="pane:world" aria-pressed="false">江湖</button>
+      </div>
+    </section>
+    <div id="gameScene"></div>
+  </main>
+  <noscript><p>请在浏览器中开启 JavaScript，以开始这段武侠人生。</p></noscript>
+  <footer><span>江湖浮生录 · 第三卷「山河有信」 · V3.1</span><button class="text-link" data-act="storageInfo">存档与作品说明</button></footer>
+  <div id="modal" class="modal" hidden><section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle"></h2><button id="closeModal" class="icon-btn" aria-label="关闭">×</button></div><div id="modalBody"></div></section></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="data.js?v=3.1.0"></script><script src="world.js?v=3.1.0"></script><script src="chronicle.js?v=3.1.0"></script>
+  <script src="engine.js?v=3.1.0"></script><script src="save-format.js?v=3.1.0"></script><script src="world-ui.js?v=3.1.0"></script>
+  <script src="edition-ui.js?v=3.1.0"></script><script src="app.js?v=3.1.0"></script>
+</body>
+</html>

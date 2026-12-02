@@ -1,0 +1,133 @@
+const DATA = {
+ regions:[
+  {id:'qing',name:'青川郡',desc:'山水田园，乡里相依，草药丰富。',weight:30,x:29.5,y:18,wealth:0.85,danger:0.85,trade:0.9,sect:'听雨山庄'},
+  {id:'yun',name:'云津府',desc:'漕运商路交会，茶楼与商会遍布。',weight:22,x:48.4,y:43,wealth:1.2,danger:0.9,trade:1.35,sect:'澄江盟'},
+  {id:'jing',name:'景京城',desc:'帝都繁华，仕途通达，权谋暗涌。',weight:13,x:70,y:26.5,wealth:1.4,danger:1,trade:1.2,sect:'昭文馆'},
+  {id:'mo',name:'朔漠关',desc:'北境边关，镖路艰险，刀客云集。',weight:13,x:78.4,y:63.4,wealth:0.85,danger:1.35,trade:.95,sect:'照寒门'},
+  {id:'nan',name:'南岭州',desc:'岭南密林，药师与隐修之人居多。',weight:12,x:51.1,y:78.8,wealth:.9,danger:1.1,trade:.85,sect:'青囊谷'},
+  {id:'wu',name:'雾山道',desc:'群山险峻，隐秘古道通向荒野。',weight:10,x:22.2,y:63.4,wealth:.75,danger:1.2,trade:.7,sect:'栖霞观'}
+ ],
+ origins:[
+  {id:'farm',name:'农户之家',weight:46,money:8,learn:6,martial:0,trade:4,health:78,desc:'一间青瓦屋，几亩薄田。'},
+  {id:'town',name:'市井人家',weight:19,money:24,learn:12,martial:1,trade:10,health:75,desc:'父母在街巷中辛勤谋生。'},
+  {id:'craft',name:'工匠之家',weight:11,money:35,learn:14,martial:3,trade:13,health:77,desc:'手艺是家中世代传下的本钱。'},
+  {id:'merchant',name:'商贾之家',weight:9,money:110,learn:20,martial:2,trade:26,health:84,desc:'账簿与车马是童年的熟悉景象。'},
+  {id:'martial',name:'武学世家',weight:5,money:65,learn:16,martial:17,trade:8,health:86,desc:'晨起练功，庭中常有江湖客。'},
+  {id:'scholar',name:'寒门书香',weight:5,money:21,learn:32,martial:0,trade:7,health:76,desc:'灯下书卷，家人寄望于功名。'},
+  {id:'orphan',name:'流离孤儿',weight:4,money:2,learn:2,martial:0,trade:3,health:60,desc:'世间无定所，幸有路人收留。'},
+  {id:'noble',name:'权贵门第',weight:1,money:210,learn:30,martial:10,trade:20,health:88,desc:'庭院深深，机会与责任并存。'}
+ ],
+ sects:[
+  {name:'听雨山庄',style:'剑法',value:'守诺',region:'qing',manual:'听雨剑诀'},
+  {name:'澄江盟',style:'拳掌',value:'义气',region:'yun',manual:'澄江叠浪掌'},
+  {name:'昭文馆',style:'谋略',value:'明理',region:'jing',manual:'昭文策录'},
+  {name:'照寒门',style:'刀法',value:'勇毅',region:'mo',manual:'照寒断雪刀'},
+  {name:'青囊谷',style:'医术',value:'济世',region:'nan',manual:'青囊脉经'},
+  {name:'栖霞观',style:'内功',value:'清静',region:'wu',manual:'栖霞吐纳篇'}
+ ],
+ jobs:[
+  {id:'farm',name:'田户',skill:'trade',need:0,base:9,desc:'平稳谋生，照料田地。'},
+  {id:'craft',name:'工匠',skill:'trade',need:12,base:15,desc:'技艺换取稳定的收入。'},
+  {id:'merchant',name:'行商',skill:'trade',need:24,base:26,desc:'收入高，受商路行情影响。'},
+  {id:'doctor',name:'医师',skill:'medicine',need:20,base:22,desc:'治病救人，积攒名望。'},
+  {id:'escort',name:'镖师',skill:'martial',need:22,base:24,desc:'护送货物，风险较高。'},
+  {id:'scholar',name:'教书先生',skill:'learn',need:24,base:20,desc:'授业解惑，育人成才。'},
+  {id:'official',name:'朝廷幕僚',skill:'learn',need:45,base:38,desc:'政务与名利，伴随权力风险。'},
+  {id:'hero',name:'江湖游侠',skill:'martial',need:45,base:20,desc:'行走四方，积累江湖声望。'}
+ ],
+ focus:[
+  {id:'martial',name:'研习武学',desc:'武艺、内力与师承',icon:'剑'},
+  {id:'learn',name:'读书求学',desc:'学识、谋略与仕途',icon:'书'},
+  {id:'trade',name:'经营谋生',desc:'银两、经商与职业',icon:'财'},
+  {id:'medicine',name:'修习医术',desc:'医术、疗愈与济世',icon:'药'},
+  {id:'social',name:'结交知己',desc:'人际、心境与关系',icon:'友'},
+  {id:'health',name:'休养生息',desc:'体魄、心境与修复',icon:'养'}
+ ],
+ names:['沈','顾','陆','谢','叶','林','萧','苏','柳','江','程','裴','许','周','秦','温','宋','白','宁','方','赵','李','陈','韩','唐','孟'],
+ given:['云舟','清和','无咎','知微','望舒','长风','明川','照雪','青禾','临渊','思远','疏桐','灼华','景行','怀远','听澜','玉衡','明月','知秋','锦书','松龄','长安','修竹','闻溪','归鸿','青岚'],
+ smallEvents:[
+  ['雨巷','细雨落在青瓦上，街边茶摊传来几声笑谈。'],
+  ['灯火','夜里灯火点点，有人远归，也有人辞行。'],
+  ['市集','今日市集热闹，货郎在摊前讲着外地奇闻。'],
+  ['春日','桃花开了又谢，转眼又是一年。'],
+  ['渡口','江上有人吹笛，渡船缓缓驶向对岸。'],
+  ['书信','一封旧友来信，寥寥数语，却令人心安。'],
+  ['山径','路过一片竹林，听得风穿过叶隙。'],
+  ['茶馆','茶馆的说书人讲起江湖旧事，众人默默听着。'],
+  ['冬雪','大雪封山数日，炉火与热茶显得格外珍贵。'],
+  ['长街','长街来往的人，各怀心事，各有归处。'],
+  ['归鸟','黄昏时归鸟掠过山脊，天边暮色如墨。']
+ ],
+ manuals:['归元吐纳诀','流云步','折柳剑式','青石拳谱','松间养气法','听风刀录'],
+ ranks:[[0,'未习武'],[10,'初窥门径'],[25,'略有小成'],[40,'登堂入室'],[55,'融会贯通'],[70,'炉火纯青'],[82,'登峰造极'],[92,'一代宗师'],[98,'武道通神']],
+ keys:{health:'健康',mood:'心境',martial:'武力',inner:'内力',learn:'学识',trade:'经商',medicine:'医术',repute:'名望',justice:'侠义',money:'银两',relation:'人缘',enmity:'仇怨',contribution:'门派贡献'}
+};
+
+// V2.0: all factions and disciplines are original worldbuilding.
+DATA.categories=[
+ {id:'buddhist',name:'佛门武宗',desc:'慈悲与戒律，拳棍与护体。'},
+ {id:'taoist',name:'道门武宗',desc:'自然与清静，吐纳与身法。'},
+ {id:'sword',name:'名山剑宗',desc:'剑道师承与门派荣誉。'},
+ {id:'guild',name:'江湖帮会',desc:'乡里互助、地盘与义气。'},
+ {id:'house',name:'武林世家',desc:'血脉、名望与家业传续。'},
+ {id:'hidden',name:'隐世宗门',desc:'避世求道，重悟性与机缘。'},
+ {id:'sect',name:'异端教派',desc:'自有信念与规矩，不以名号定善恶。'},
+ {id:'craft',name:'医药奇术',desc:'医理、机关、技艺与济世。'},
+ {id:'trade',name:'镖局商会',desc:'信誉、商路与产业。'},
+ {id:'shadow',name:'地下情报',desc:'线索、契约与秘密。'},
+ {id:'court',name:'朝廷军政',desc:'律法、国事、军阵与权力。'},
+ {id:'frontier',name:'边境武宗',desc:'边地生存，刀枪与勇毅。'}
+];
+DATA.arts=[
+ {id:'sword',name:'剑法',group:'兵器',desc:'灵巧招式、精确攻势',talent:'insight'},
+ {id:'saber',name:'刀法',group:'兵器',desc:'刚猛果决、爆发',talent:'bone'},
+ {id:'spear',name:'枪法',group:'兵器',desc:'阵前长兵、攻守转换',talent:'bone'},
+ {id:'staff',name:'棍法',group:'兵器',desc:'稳健防御、控制距离',talent:'will'},
+ {id:'fist',name:'拳掌',group:'徒手',desc:'近身搏击、连贯招式',talent:'bone'},
+ {id:'finger',name:'指爪',group:'徒手',desc:'精巧擒拿、以巧破力',talent:'insight'},
+ {id:'inner',name:'内功',group:'内家',desc:'气息绵长、内力积累',talent:'will'},
+ {id:'body',name:'横练',group:'外家',desc:'强健体魄、减轻伤势',talent:'bone'},
+ {id:'light',name:'轻功',group:'身法',desc:'闪避、游历与脱险',talent:'bone'},
+ {id:'secret',name:'奇门',group:'奇门',desc:'机关、阵法、暗器与谋略',talent:'insight'},
+ {id:'medical',name:'医药',group:'医药',desc:'医术、养护、救治',talent:'insight'},
+ {id:'spirit',name:'心法',group:'精神',desc:'心境、意志与悟道',talent:'will'}
+];
+const makeFaction=(name,type,region,art,style,value,manual,skill,need,order,ethic,desc,hidden=false)=>({name,type,region,art,style,value,manual,skill,need,order,ethic,desc,hidden});
+DATA.sects=[
+ makeFaction('听雨山庄','sword','qing','sword','剑法','守诺','听雨剑诀','martial',15,42,45,'山庄以信义立身，剑法细密，拜师重视承诺。'),
+ makeFaction('慈云寺','buddhist','qing','staff','棍法','慈悲','慈云伏尘棍','justice',0,55,70,'山门施粥济困，以戒律自守。'),
+ makeFaction('陆氏世家','house','qing','finger','指爪','家声','陆氏拂柳手','relation',42,30,15,'族中经营田庄与武馆，重门第、人脉及传承。'),
+ makeFaction('白鹿书山','hidden','qing','spirit','心法','知行','白鹿静思篇','learn',38,0,45,'藏书万卷，不轻易接纳俗世来客。',true),
+ makeFaction('澄江盟','guild','yun','fist','拳掌','义气','澄江叠浪掌','relation',35,5,20,'漕运与乡里互助的联盟，来者不论贫富。'),
+ makeFaction('长街会','guild','yun','light','轻功','通达','长街逐燕步','relation',25,-25,10,'市井百业自发组织，消息灵通，护街坊生计。'),
+ makeFaction('万川商会','trade','yun','secret','商道','信誉','万川筹策录','trade',22,32,5,'商贾以信誉相联，借商路声势影响江湖。'),
+ makeFaction('闻风楼','shadow','yun','light','情报','契约','闻风寻迹法','learn',22,-15,0,'茶楼、旅店与传信人编成另一张江湖地图。'),
+ makeFaction('昭文馆','court','jing','secret','谋略','明理','昭文策录','learn',25,68,30,'庙堂门生汇聚之地，以文入仕，以策安民。'),
+ makeFaction('金刚禅院','buddhist','jing','body','横练','自持','金刚持身诀','martial',18,55,40,'以身体和心志磨炼为先，严守院规。'),
+ makeFaction('天衡剑宗','sword','jing','sword','剑法','公正','天衡平锋剑','martial',25,44,30,'因主持诸派比武而得名，剑出必有分寸。'),
+ makeFaction('执影司','shadow','jing','secret','奇门','机密','执影观势篇','learn',28,20,-10,'行事隐秘、重守约，常受商旅与权贵委托调查。'),
+ makeFaction('照寒门','frontier','mo','saber','刀法','勇毅','照寒断雪刀','martial',18,15,20,'北地刀客于苦寒中磨炼，重实战。'),
+ makeFaction('镇北军','court','mo','spear','枪法','护土','镇北破阵枪','martial',22,75,20,'边防军士与军中武师组成，以军纪为纲。'),
+ makeFaction('北境顾家','house','mo','staff','棍法','家业','顾氏寒松棍','trade',18,25,15,'边关田庄、驿路与武馆相依，家业代代相传。'),
+ makeFaction('归雁刀堂','frontier','mo','saber','刀法','自由','归雁回锋刀','martial',12,-30,5,'聚集流浪刀客，来去由己，不问旧日身份。'),
+ makeFaction('青囊谷','craft','nan','medical','医术','济世','青囊脉经','medicine',12,14,65,'收集草木药理，行医与培植药材并重。'),
+ makeFaction('玲珑机阁','craft','nan','secret','机关','求真','玲珑百巧录','learn',18,0,20,'能工巧匠共同研习机关阵势，以技艺致富。'),
+ makeFaction('四海镖局','trade','nan','spear','镖运','守约','四海行阵枪','martial',12,25,15,'镖师遍行天下，凭信誉与商路谋生。'),
+ makeFaction('赤莲宗','sect','nan','finger','指爪','破旧','赤莲化机手','martial',16,-60,-8,'在旧秩序之外另立戒条，信众所为决定名声。'),
+ makeFaction('栖霞观','taoist','wu','inner','内功','清静','栖霞吐纳篇','martial',10,-5,45,'观中以吐纳养身，重体悟而非争胜。'),
+ makeFaction('太虚道院','taoist','wu','light','轻功','逍遥','太虚踏云步','martial',20,-25,25,'行走幽数山道，悟自然变化、练身法。'),
+ makeFaction('无涯境','hidden','wu','inner','内功','求道','无涯观心录','martial',42,-20,15,'不轻易现世的少数武者，凭武道与悟性辨有缘人。',true),
+ makeFaction('长夜教','sect','wu','spirit','心法','自主','长夜照心诀','relation',32,-68,-15,'尊重个体选择，却常与守旧势力发生冲突。')
+];
+DATA.keys.order='秩序倾向';
+DATA.jobs.push(
+ {id:'investigator',name:'巡案捕快',skill:'learn',need:32,base:23,desc:'追查悬案，依法办事，可能卷入权谋。'},
+ {id:'artisan',name:'机关匠师',skill:'learn',need:27,base:27,desc:'制作机关与工具，凭技艺谋生。'},
+ {id:'soldier',name:'边军武师',skill:'martial',need:22,base:28,desc:'戍守边地，战乱时风险上升。'},
+ {id:'courier',name:'传信人',skill:'relation',need:38,base:19,desc:'往来市井、替人传递消息。'}
+);
+DATA.manualArts={'归元吐纳诀':'inner','流云步':'light','折柳剑式':'sword','青石拳谱':'fist','松间养气法':'spirit','听风刀录':'saber'};
+DATA.sects.forEach(t=>DATA.manualArts[t.manual]=t.art);
+DATA.manuals.push('藏锋指录','鹿鸣棍篇','鸣沙枪阵','护山横练篇','玄机阵图','百草调息册');
+Object.assign(DATA.manualArts,{'藏锋指录':'finger','鹿鸣棍篇':'staff','鸣沙枪阵':'spear','护山横练篇':'body','玄机阵图':'secret','百草调息册':'medical'});
+if(typeof module!=='undefined') module.exports=DATA;
